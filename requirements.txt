@@ -1,0 +1,15 @@
+# FinGround retrieval module (CPU only). Tested with Python 3.12 on Windows 11.
+# Linux / Docker: install the CPU build of torch first to avoid multi-GB CUDA wheels:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.3
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+numpy>=1.26
+scipy>=1.11             # sparse BM25 matrix
+pymupdf>=1.24           # PDF text + layout (handles AES-encrypted PDFs; rebuild only)
+requests>=2.31          # setup_data.py downloads
+beautifulsoup4>=4.12    # SEC HTML parsing (rebuild only)
+lxml>=5.0
+# tests
+pytest>=8.0
+rank-bm25>=0.2.2        # reference implementation used by a BM25 equivalence test

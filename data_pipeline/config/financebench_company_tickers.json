@@ -1,0 +1,15 @@
+{
+  "_comment": "Hand-written lookup from FinanceBench company names to stock tickers, used ONLY for the leakage audit (FinQA filenames are TICKER/YEAR/page_N.pdf; SEC dev filings carry tickers/CIKs). It is not copied into the manifest as metadata. validate_data.py checks every ticker against SEC's official company_tickers.json and reports the EDGAR registrant title next to it, so a wrong entry is visible. Tickers that no longer trade (acquired / renamed) are listed with their historical symbol and will show as 'not in current SEC list'.",
+  "tickers": {
+    "3M": ["MMM"], "AES Corporation": ["AES"], "AMD": ["AMD"], "Activision Blizzard": ["ATVI"],
+    "Adobe": ["ADBE"], "Amazon": ["AMZN"], "Amcor": ["AMCR"], "American Express": ["AXP"],
+    "American Water Works": ["AWK"], "Apple": ["AAPL"], "Best Buy": ["BBY"], "Block": ["SQ", "XYZ"],
+    "Boeing": ["BA"], "CVS Health": ["CVS"], "Coca-Cola": ["KO"], "Corning": ["GLW"],
+    "Costco": ["COST"], "FedEx": ["FDX"], "Foot Locker": ["FL"], "General Mills": ["GIS"],
+    "Intel": ["INTC"], "JPMorgan": ["JPM"], "Johnson & Johnson": ["JNJ"], "Kraft Heinz": ["KHC"],
+    "Lockheed Martin": ["LMT"], "MGM Resorts": ["MGM"], "McDonalds": ["MCD"], "Microsoft": ["MSFT"],
+    "Netflix": ["NFLX"], "Nike": ["NKE"], "Oracle": ["ORCL"], "PG&E Corporation": ["PCG"],
+    "Paypal": ["PYPL"], "PepsiCo": ["PEP"], "Pfizer": ["PFE"], "Salesforce": ["CRM"],
+    "Ulta Beauty": ["ULTA"], "Verizon": ["VZ"], "Walmart": ["WMT"], "eBay": ["EBAY"]
+  }
+}

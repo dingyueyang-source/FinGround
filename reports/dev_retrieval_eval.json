@@ -1,0 +1,947 @@
+{
+  "queries": 20,
+  "index": "finground_main",
+  "num_chunks": 53678,
+  "runs": [
+    {
+      "mode": "bm25",
+      "rerank": false,
+      "filtered": true,
+      "n": 20,
+      "hit@1": 0.35,
+      "hit@5": 0.75,
+      "mrr@10": 0.513,
+      "doc_hit@5": 1.0,
+      "median_latency_ms": 2.6,
+      "per_question": [
+        {
+          "id": "dev01",
+          "first_relevant_rank": 8
+        },
+        {
+          "id": "dev02",
+          "first_relevant_rank": 6
+        },
+        {
+          "id": "dev03",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev04",
+          "first_relevant_rank": 9
+        },
+        {
+          "id": "dev05",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev06",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev07",
+          "first_relevant_rank": 6
+        },
+        {
+          "id": "dev08",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev09",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev10",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev11",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev12",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev13",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev14",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev15",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev16",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev17",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev18",
+          "first_relevant_rank": 9
+        },
+        {
+          "id": "dev19",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev20",
+          "first_relevant_rank": 1
+        }
+      ],
+      "rerank_model": null
+    },
+    {
+      "mode": "vector",
+      "rerank": false,
+      "filtered": true,
+      "n": 20,
+      "hit@1": 0.55,
+      "hit@5": 0.85,
+      "mrr@10": 0.671,
+      "doc_hit@5": 1.0,
+      "median_latency_ms": 15.1,
+      "per_question": [
+        {
+          "id": "dev01",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev02",
+          "first_relevant_rank": 6
+        },
+        {
+          "id": "dev03",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev04",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev05",
+          "first_relevant_rank": 6
+        },
+        {
+          "id": "dev06",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev07",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev08",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev09",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev10",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev11",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev12",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev13",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev14",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev15",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev16",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev17",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev18",
+          "first_relevant_rank": null
+        },
+        {
+          "id": "dev19",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev20",
+          "first_relevant_rank": 1
+        }
+      ],
+      "rerank_model": null
+    },
+    {
+      "mode": "hybrid",
+      "rerank": false,
+      "filtered": true,
+      "n": 20,
+      "hit@1": 0.55,
+      "hit@5": 0.9,
+      "mrr@10": 0.686,
+      "doc_hit@5": 1.0,
+      "median_latency_ms": 16.8,
+      "per_question": [
+        {
+          "id": "dev01",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev02",
+          "first_relevant_rank": 6
+        },
+        {
+          "id": "dev03",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev04",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev05",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev06",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev07",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev08",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev09",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev10",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev11",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev12",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev13",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev14",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev15",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev16",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev17",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev18",
+          "first_relevant_rank": 7
+        },
+        {
+          "id": "dev19",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev20",
+          "first_relevant_rank": 1
+        }
+      ],
+      "rerank_model": null
+    },
+    {
+      "mode": "hybrid",
+      "rerank": true,
+      "filtered": true,
+      "n": 20,
+      "hit@1": 0.6,
+      "hit@5": 0.95,
+      "mrr@10": 0.706,
+      "doc_hit@5": 1.0,
+      "median_latency_ms": 7332.8,
+      "per_question": [
+        {
+          "id": "dev01",
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "dev02",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev03",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev04",
+          "first_relevant_rank": 9
+        },
+        {
+          "id": "dev05",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev06",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev07",
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "dev08",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev09",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev10",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev11",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev12",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev13",
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "dev14",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev15",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev16",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev17",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev18",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev19",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev20",
+          "first_relevant_rank": 1
+        }
+      ],
+      "rerank_model": "BAAI/bge-reranker-base"
+    },
+    {
+      "mode": "hybrid",
+      "rerank": true,
+      "filtered": true,
+      "n": 20,
+      "hit@1": 0.45,
+      "hit@5": 0.95,
+      "mrr@10": 0.623,
+      "doc_hit@5": 1.0,
+      "median_latency_ms": 1061.5,
+      "per_question": [
+        {
+          "id": "dev01",
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "dev02",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev03",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev04",
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "dev05",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev06",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev07",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev08",
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "dev09",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev10",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev11",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev12",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev13",
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "dev14",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev15",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev16",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev17",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev18",
+          "first_relevant_rank": 6
+        },
+        {
+          "id": "dev19",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev20",
+          "first_relevant_rank": 1
+        }
+      ],
+      "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    },
+    {
+      "mode": "bm25",
+      "rerank": false,
+      "filtered": false,
+      "n": 20,
+      "hit@1": 0.3,
+      "hit@5": 0.7,
+      "mrr@10": 0.459,
+      "doc_hit@5": 0.95,
+      "median_latency_ms": 8.6,
+      "per_question": [
+        {
+          "id": "dev01",
+          "first_relevant_rank": null
+        },
+        {
+          "id": "dev02",
+          "first_relevant_rank": 6
+        },
+        {
+          "id": "dev03",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev04",
+          "first_relevant_rank": 9
+        },
+        {
+          "id": "dev05",
+          "first_relevant_rank": null
+        },
+        {
+          "id": "dev06",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev07",
+          "first_relevant_rank": 6
+        },
+        {
+          "id": "dev08",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev09",
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "dev10",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev11",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev12",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev13",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev14",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev15",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev16",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev17",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev18",
+          "first_relevant_rank": 9
+        },
+        {
+          "id": "dev19",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev20",
+          "first_relevant_rank": 1
+        }
+      ],
+      "rerank_model": null
+    },
+    {
+      "mode": "vector",
+      "rerank": false,
+      "filtered": false,
+      "n": 20,
+      "hit@1": 0.55,
+      "hit@5": 0.85,
+      "mrr@10": 0.669,
+      "doc_hit@5": 1.0,
+      "median_latency_ms": 43.7,
+      "per_question": [
+        {
+          "id": "dev01",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev02",
+          "first_relevant_rank": 6
+        },
+        {
+          "id": "dev03",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev04",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev05",
+          "first_relevant_rank": 8
+        },
+        {
+          "id": "dev06",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev07",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev08",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev09",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev10",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev11",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev12",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev13",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev14",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev15",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev16",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev17",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev18",
+          "first_relevant_rank": null
+        },
+        {
+          "id": "dev19",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev20",
+          "first_relevant_rank": 1
+        }
+      ],
+      "rerank_model": null
+    },
+    {
+      "mode": "hybrid",
+      "rerank": false,
+      "filtered": false,
+      "n": 20,
+      "hit@1": 0.55,
+      "hit@5": 0.85,
+      "mrr@10": 0.672,
+      "doc_hit@5": 0.95,
+      "median_latency_ms": 54.5,
+      "per_question": [
+        {
+          "id": "dev01",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev02",
+          "first_relevant_rank": 8
+        },
+        {
+          "id": "dev03",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev04",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev05",
+          "first_relevant_rank": null
+        },
+        {
+          "id": "dev06",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev07",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev08",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev09",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev10",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev11",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev12",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev13",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev14",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev15",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev16",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev17",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev18",
+          "first_relevant_rank": 7
+        },
+        {
+          "id": "dev19",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev20",
+          "first_relevant_rank": 1
+        }
+      ],
+      "rerank_model": null
+    },
+    {
+      "mode": "hybrid",
+      "rerank": true,
+      "filtered": false,
+      "n": 20,
+      "hit@1": 0.6,
+      "hit@5": 0.95,
+      "mrr@10": 0.702,
+      "doc_hit@5": 1.0,
+      "median_latency_ms": 7017.1,
+      "per_question": [
+        {
+          "id": "dev01",
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "dev02",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev03",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev04",
+          "first_relevant_rank": 9
+        },
+        {
+          "id": "dev05",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev06",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev07",
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "dev08",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev09",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev10",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev11",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev12",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev13",
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "dev14",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev15",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev16",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev17",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev18",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev19",
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "dev20",
+          "first_relevant_rank": 1
+        }
+      ],
+      "rerank_model": "BAAI/bge-reranker-base"
+    },
+    {
+      "mode": "hybrid",
+      "rerank": true,
+      "filtered": false,
+      "n": 20,
+      "hit@1": 0.45,
+      "hit@5": 0.9,
+      "mrr@10": 0.622,
+      "doc_hit@5": 1.0,
+      "median_latency_ms": 1055.4,
+      "per_question": [
+        {
+          "id": "dev01",
+          "first_relevant_rank": 6
+        },
+        {
+          "id": "dev02",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev03",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev04",
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "dev05",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev06",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev07",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev08",
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "dev09",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev10",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev11",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev12",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev13",
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "dev14",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev15",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev16",
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "dev17",
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "dev18",
+          "first_relevant_rank": 6
+        },
+        {
+          "id": "dev19",
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "dev20",
+          "first_relevant_rank": 1
+        }
+      ],
+      "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "sec_edgar": {
+    "documents": 14,
+    "parsed_ok": 14,
+    "errors": [],
+    "warnings": {},
+    "indexed_documents": 14,
+    "chunks": 5505,
+    "chunk_types": {
+      "text": 4078,
+      "table": 1427
+    },
+    "tokens_median": 226,
+    "tokens_max": 476,
+    "with_section": 5386,
+    "with_pdf_page": 0,
+    "with_printed_page_label": 3536,
+    "table_chunks_with_units": 1037,
+    "parse_stats_total": {
+      "headings": 2600,
+      "toc_tables_skipped": 51,
+      "header_footer_items_removed": 2031,
+      "tables": 1138,
+      "html_segments": 1305,
+      "segments_with_printed_label": 926,
+      "blocks": 13029
+    },
+    "parse_seconds_total": 15.3
+  },
+  "financebench": {
+    "documents": 84,
+    "parsed_ok": 84,
+    "errors": [],
+    "warnings": {},
+    "indexed_documents": 84,
+    "chunks": 48173,
+    "chunk_types": {
+      "text": 41550,
+      "table": 6623
+    },
+    "tokens_median": 198,
+    "tokens_max": 476,
+    "with_section": 44171,
+    "with_pdf_page": 48173,
+    "with_printed_page_label": 37558,
+    "table_chunks_with_units": 5205,
+    "parse_stats_total": {
+      "pages_with_text": 11805,
+      "headings": 39341,
+      "header_footer_rows_removed": 13731,
+      "toc_pages_skipped": 134,
+      "tables": 5800,
+      "pages": 12013,
+      "blocks": 120722,
+      "toc_fragments_dropped": 6,
+      "empty_pages": 74
+    },
+    "parse_seconds_total": 102.6
+  }
+}

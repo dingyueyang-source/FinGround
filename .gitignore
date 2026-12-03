@@ -1,0 +1,22 @@
+# Prebuilt index, raw filings, caches and logs are NOT stored in Git.
+# Get the index with: python scripts/setup_data.py   (see README)
+data/
+dist/
+logs/
+*.tar.gz
+*.tar.gz.part
+# Python / environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+# Credentials (none are needed by this module; never commit them)
+.env
+*.key
+# Source filings are downloaded by data_pipeline/ into data/source_data, never committed
+*.pdf
+*.htm
+*.xlsx

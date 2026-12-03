@@ -1,0 +1,51 @@
+{
+  "data_version": "1.0.0",
+  "bundle_name": "finground_index-v1.0.0",
+  "index_name": "finground_main",
+  "index_relpath": "index/finground_main",
+  "corpus_fingerprint": "a218281ebf1e20c55f5652820f66f383f9aadd38",
+  "num_chunks": 53678,
+  "num_documents": 98,
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "embed_model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "embed_dim": 384,
+  "license": "CC BY-NC 4.0 (see ATTRIBUTION.md)",
+  "archive": {
+    "file": "finground_index-v1.0.0.tar.gz",
+    "size": 113032987,
+    "sha256": "de5417c1f60445dd5cfdbf4dbbe0d851384921a5b02bad1e5409b674e5fb8602",
+    "urls": [
+      "https://github.com/dingyueyang-source/FinGround/releases/download/data-v1.0.0/finground_index-v1.0.0.tar.gz"
+    ]
+  },
+  "files": {
+    "ATTRIBUTION.md": {
+      "size": 1450,
+      "sha256": "4bcc87952e34f3d5454d455eb684118bdb919182feaa3d91696634c348012e7a"
+    },
+    "documents.jsonl": {
+      "size": 70126,
+      "sha256": "4e3331d2e3b845c9a035498b05ba2af4734aad29dfb2656fcfaeda1ae671bf89"
+    },
+    "index/finground_main/bm25_vocab.json": {
+      "size": 1138697,
+      "sha256": "c40cfacb10fe9c29d9b356dae24772e96d0033352865382cce6df82f898134a9"
+    },
+    "index/finground_main/bm25_weights.npz": {
+      "size": 19571666,
+      "sha256": "93f063f6221fe022f0a3765afa81d146fd2c56864139ff7d24241866e14126de"
+    },
+    "index/finground_main/chunks.jsonl": {
+      "size": 124474815,
+      "sha256": "c86d5e4952a8698a6dd9220e78eae2d68b587d6331fca5ddb352778122d35159"
+    },
+    "index/finground_main/faiss.index": {
+      "size": 82449453,
+      "sha256": "0969613ef7e3c15ae1c90df7eca9aa02226126700e40e9b9f0bfecf5acc4cdbd"
+    },
+    "index/finground_main/index_info.json": {
+      "size": 3990,
+      "sha256": "ad1aaa0b581857660547f3e11fe337ae946322e6b23f88ec457693adb0c543d7"
+    }
+  }
+}

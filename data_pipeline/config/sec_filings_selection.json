@@ -1,0 +1,19 @@
+{
+  "_comment": "Development filings for FinGround (own practice questions). Chosen from companies that do NOT appear anywhere in FinanceBench's document list (40 companies), so they cannot overlap with the final test documents. 'cik' and 'report_date' are only the lookup keys: every recorded value (company name, accession number, filing date, period, form, primary document) is taken from the official EDGAR submissions API and re-checked against the dei: tags inside the downloaded inline-XBRL file. If no filing with exactly this form and report date exists, the script records a failure and does not substitute another filing.",
+  "filings": [
+    {"ticker": "NVDA", "cik": 1045810, "form": "10-K", "report_date": "2024-01-28"},
+    {"ticker": "NVDA", "cik": 1045810, "form": "10-Q", "report_date": "2024-07-28"},
+    {"ticker": "CSCO", "cik": 858877,  "form": "10-K", "report_date": "2023-07-29"},
+    {"ticker": "TXN",  "cik": 97476,   "form": "10-K", "report_date": "2023-12-31"},
+    {"ticker": "V",    "cik": 1403161, "form": "10-K", "report_date": "2023-09-30"},
+    {"ticker": "BAC",  "cik": 70858,   "form": "10-K", "report_date": "2023-12-31"},
+    {"ticker": "PG",   "cik": 80424,   "form": "10-K", "report_date": "2023-06-30"},
+    {"ticker": "PG",   "cik": 80424,   "form": "10-Q", "report_date": "2023-12-31"},
+    {"ticker": "HD",   "cik": 354950,  "form": "10-K", "report_date": "2024-01-28"},
+    {"ticker": "SBUX", "cik": 829224,  "form": "10-K", "report_date": "2023-10-01"},
+    {"ticker": "CAT",  "cik": 18230,   "form": "10-K", "report_date": "2023-12-31"},
+    {"ticker": "CAT",  "cik": 18230,   "form": "10-Q", "report_date": "2024-06-30"},
+    {"ticker": "UNH",  "cik": 731766,  "form": "10-K", "report_date": "2023-12-31"},
+    {"ticker": "XOM",  "cik": 34088,   "form": "10-K", "report_date": "2023-12-31"}
+  ]
+}
