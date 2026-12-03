@@ -4,8 +4,9 @@
 - 数据版本：`1.0.0`，数据包 `finground_index-v1.0.0.tar.gz`，113,032,987 字节，
   SHA-256 `de5417c1f60445dd5cfdbf4dbbe0d851384921a5b02bad1e5409b674e5fb8602`
 
-> **重要区分**：本报告中的下载测试使用的是**本地模拟的发布服务器**（`http://127.0.0.1:8765`，Python `http.server`，
-> 只提供数据包和 `.sha256` 两个文件）。**正式的公开数据地址尚未发布，也未经验证**（需要团队确定仓库并同意以 CC BY-NC 4.0 发布，见 README §4）。
+> 本报告分两部分：
+> - §1–§4：发布前使用**本地模拟发布服务器**（`http://127.0.0.1:8765`）完成的测试；
+> - §5：数据包正式发布到 GitHub Release 之后，用**真实公开地址**重新做的验证。
 
 ## 1. 模拟“第一次获取项目”的环境
 
@@ -71,3 +72,25 @@
 
 - 对同一个索引连续运行两次 `scripts/package_data.py --version 1.0.0`，得到字节完全相同的数据包（SHA-256 相同）。
 - 打包时会检查：数据包中没有 FinanceBench 标签字段，没有本地路径或用户名。
+
+## 5. 正式发布后的真实验证（GitHub Release）
+
+- 仓库：<https://github.com/dingyueyang-source/FinGround>（Public）
+- 数据包：<https://github.com/dingyueyang-source/FinGround/releases/tag/data-v1.0.0>
+  - 资产 `finground_index-v1.0.0.tar.gz`（113,032,987 字节）和 `.sha256`
+  - 下载地址已写入 `finground_rag/resources/data_release.json`
+
+验证方法：
+- 在一个新的空目录中 `git clone` 公开仓库（提交 `b151734`，59 个文件，没有 `data/`）；
+- 新建 venv，执行 `pip install -r requirements.txt`（112 秒）；
+- `HF_HOME` 指向空目录；
+- 运行 `setup_data.py` 时**不带 `--url`**，只使用 manifest 中的地址。
+
+| 步骤 | 结果 |
+|---|---|
+| `setup_data.py --smoke-test` | 成功，共 24 秒：从 GitHub Release 下载 → 压缩包 SHA-256 正确 → 7 个文件全部校验通过 → 索引加载（53,678 块 / 98 份文档）→ 冒烟查询通过 |
+| 再次运行 | 3 秒，“already installed and complete” |
+| 是否重新解析或嵌入 | 否（`data/` 下只有 `index/` 和 `downloads/`） |
+| 5 道真实问题（默认混合检索 + bge-reranker-base） | Caterpillar、Boeing、BAC、NVIDIA 的期望数字排第 1，PepsiCo 排第 2。首次查询 36.2 秒（包括第一次下载 1.1 GB 的重排模型），之后约 5 秒/次；进程内存约 2.6 GB |
+| `pytest` | 44 passed，7 skipped（需要原始财报的测试） |
+| 仓库内容检查 | 最大文件 148 KB；没有数据、索引、数据包、虚拟环境、原始财报、旧 RAG 项目或密钥 |
