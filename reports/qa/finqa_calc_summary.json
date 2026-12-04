@@ -1,0 +1,23 @@
+{
+  "dataset": "FinQA test (supplied evidence)",
+  "file": "/Users/evelyn/FinGround/data/source_data/splits/test_calc/finqa/test.json",
+  "n": 200,
+  "seed": 42,
+  "llm": "anthropic/claude-haiku-5-5",
+  "systems": {
+    "direct": {
+      "accuracy_all": 0.54,
+      "answered_rate": 0.905,
+      "accuracy_when_answered": 0.5966850828729282,
+      "wrong_answers": 73,
+      "refused": 19
+    },
+    "finground": {
+      "accuracy_all": 0.67,
+      "answered_rate": 0.815,
+      "accuracy_when_answered": 0.8220858895705522,
+      "wrong_answers": 29,
+      "refused": 37
+    }
+  }
+}

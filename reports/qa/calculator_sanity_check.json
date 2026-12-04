@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "sampled": 1127,
+    "skipped_unsupported_ops": 39,
+    "evaluated": 1088,
+    "correct": 1087,
+    "wrong": 0,
+    "false_alarms": 1
+  },
+  "problems": [
+    {
+      "id": "GS/2017/page_86.pdf-1",
+      "issue": "rejected",
+      "errors": [
+        "numeric answer has no extracted values"
+      ]
+    }
+  ]
+}

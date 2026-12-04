@@ -1,0 +1,38 @@
+{
+  "llm": "anthropic/claude-haiku-5-5",
+  "rerank": true,
+  "top_k": 6,
+  "answerable": {
+    "n": 20,
+    "correct": 19,
+    "accuracy": 0.95,
+    "refused": 1,
+    "answered_wrong": 0,
+    "cited_expected_document": 20
+  },
+  "unanswerable": {
+    "n": 30,
+    "correctly_refused": 30,
+    "refusal_rate": 1.0,
+    "by_type": {
+      "company not in corpus": {
+        "n": 10,
+        "refused": 10
+      },
+      "year not covered": {
+        "n": 8,
+        "refused": 8
+      },
+      "forecast": {
+        "n": 6,
+        "refused": 6
+      },
+      "not reported": {
+        "n": 6,
+        "refused": 6
+      }
+    }
+  },
+  "median_seconds": 4.7,
+  "total_minutes": 3.8
+}
