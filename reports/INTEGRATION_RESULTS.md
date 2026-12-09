@@ -1,6 +1,6 @@
 # FinGround evaluation results
 
-Based on the team’s saved predictions at commit 11d5d36. The FinQA comparison uses supplied evidence. The SEC experiment includes retrieval. FinanceBench final results are pending.
+Based on the team’s saved predictions at commit 11d5d36. The FinQA comparison uses supplied evidence. The SEC experiment includes retrieval. The [FinanceBench report](financebench/FinanceBench_results.md) covers the separate Gemini experiment.
 
 ## FinQA with supplied evidence
 
@@ -41,8 +41,8 @@ BGE raised the top-five hit count from 18 to 19 of 20 relative to hybrid alone, 
 
 The team’s automated grader accepted 19/20 answerable questions. FinGround refused the remaining question about Cisco’s FY2023 revenue after the retrieved passages omitted the annual total. It refused all 30 deliberately unanswerable questions. The separate QA run recorded a median of 4.7 seconds per question. The development set informed the fiscal-year filter, and its automated score checks expected figures or document identity. It does not establish held-out accuracy or independently verified citation support.
 
-## Held-out conclusions still open
+## FinanceBench
 
-FinanceBench accuracy, citation support, page Recall@5, MRR and cost per question require the frozen final run and human grading. Current evidence supports the improvement on FinQA supplied-evidence questions. It does not establish that full FinGround beats closed-book or basic RAG on FinanceBench. A tuned-versus-untuned embedding comparison also requires a tuned checkpoint and matching index.
+The three systems generated 450 responses across 150 shared questions. Provisional reference grades give 40 correct for closed book, 50 for basic RAG and 78 for full FinGround. See [page retrieval](heldout_retrieval/FINANCEBENCH_RETRIEVAL.md) for Recall@5 and MRR. Team grading and manual citation checks remain outstanding. The run did not establish billed cost or the effect of embedding fine-tuning.
 
 Sources at the reviewed revision: reports/qa/finqa_calc_predictions.jsonl, reports/qa/finqa_calc_summary.json, reports/qa/qa_dev_summary.json, reports/qa/RESULTS.md and reports/dev_retrieval_eval.json.

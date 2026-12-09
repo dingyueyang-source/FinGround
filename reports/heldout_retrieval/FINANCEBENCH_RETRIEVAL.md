@@ -22,6 +22,6 @@ Six chunks were retrieved per question. We expanded their one-based physical PDF
 
 The paired intervals use 10,000 resamples of question IDs with seed 42. Questions can share filings, so the intervals do not quantify uncertainty across unseen companies. Three ranked evidence lists and a 450-row metrics file accompany the report.
 
-The full answer comparison still requires running the team’s Claude model on closed-book, basic RAG and full FinGround prompts. These retrieval measurements do not provide an answer accuracy, refusal rate, citation-support rate or token cost for those systems.
+See the [Gemini 3.5 Flash-Lite answer comparison](../financebench/FinanceBench_results.md) for closed book, basic RAG and full FinGround. This report measures retrieval only.
 
 Code revision 11d5d3690df8006308991b45e6797c4ae020dcd9. FinGround release index v1.0.0 contained 98 filings and 53,678 chunks across its two collections. The final run restricted retrieval to the FinanceBench collection. Query embedding was BAAI/bge-small-en-v1.5 (5c38ec7). Reranking used BAAI/bge-reranker-base (2cfc18c).

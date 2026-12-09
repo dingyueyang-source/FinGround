@@ -5,7 +5,9 @@ import sys
 import time
 from pathlib import Path
 from statistics import mean, median
-from eval_financebench import page_scores
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from evaluation.eval_financebench import page_scores
 
 from finground_qa import FinGroundQA
 

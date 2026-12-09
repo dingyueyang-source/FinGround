@@ -30,7 +30,7 @@ This uses the 200 saved rows and makes no LLM calls. See reports/INTEGRATION_RES
 
 Freeze the commit, model, corpus, reranker and prompts first. Use the pinned question file from PatronusAI/financebench at cc39aeb4afdf33909ee1412188bf89035950c2eb, data/financebench_open_source.jsonl. This file matched the sample used for the completed retrieval experiment byte-for-byte. The release index contains only passages. During inference the runner passes only the question string, plus the corpus restriction, to the pipeline. It uses doc_name and annotated pages for scoring only. Confirm a provider spending limit locally before starting. All seven configurations can produce 1,050 system/question records, with additional calls on validation retries. The default three-system run produces 450 records. The runner uses gemini-3.5-flash-lite for every arm. The existing FinQA and SEC answer results were produced with Claude.
 
-    python scripts/eval_financebench.py --final-test --questions PATH/financebench_open_source.jsonl --out reports/final_gemini
+    python evaluation/eval_financebench.py --final-test --questions PATH/financebench_open_source.jsonl --out reports/final_gemini
 
 The three default arms are closed-book, basic RAG (BM25 with automatic filters and direct generation), and full. Optional arms selected through --systems are no_rerank, no_checks, no_filters and direct_same_evidence. The last arm removes extraction, calculator and checks together. It measures their joint contribution. It cannot identify a calculator-only effect. Index and model assets use the repository defaults. See the team’s FinQA perfect-extraction test for calculator-only correctness.
 
@@ -48,7 +48,7 @@ This prints answer counts, accuracy and its Wilson 95% interval, citation suppor
 
 See reports/heldout_retrieval/FINANCEBENCH_RETRIEVAL.md for the independent three-arm page-retrieval comparison, per_question.csv for paired metrics, and the three JSONL files for rankings. Each run used a fresh or correctly matched output directory. For a fresh reproduction use:
 
-    python scripts/eval_retrieval_pages.py PATH/financebench_open_source.jsonl reports/new_retrieval_run
+    python evaluation/eval_retrieval_pages.py PATH/financebench_open_source.jsonl reports/new_retrieval_run
     python scripts/report_retrieval_pages.py reports/new_retrieval_run
 
 Observed question-file SHA-256: a5a2aa673e573e55675fc3c0f9aa38c1cf59d2abc91edb077534f71f10a71877. Reproduce on macOS with OMP_NUM_THREADS=1 and FINGROUND_TORCH_THREADS=1 in the environment.
