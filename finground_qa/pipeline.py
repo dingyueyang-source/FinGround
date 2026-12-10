@@ -180,8 +180,8 @@ class FinGroundQA:
         if not use_llm or self.llm is None:
             return self._done(QAResult(status="retrieval_only",
                                        answer="No LLM is configured, so only the most relevant pages are "
-                                              "returned (set OPENAI_API_KEY or ANTHROPIC_API_KEY for full "
-                                              "answers).",
+                                              "returned (set GEMINI_API_KEY, OPENAI_API_KEY or "
+                                              "ANTHROPIC_API_KEY for full answers).",
                                        citations=[e.citation() for e in evidence], **base), t0, timings)
 
         result = answer_from_evidence(self.llm, question, evidence, self.max_retries, base, run_checks)

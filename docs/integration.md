@@ -1,6 +1,6 @@
 # FinGround integration supplement
 
-The FastAPI app serves the team’s retrieval and QA modules. See [FinanceBench results](reports/financebench/FinanceBench_results.md) and the [450 scored responses](reports/financebench/FinanceBench_scored.csv).
+The FastAPI app serves the team’s retrieval and QA modules. See [FinanceBench results](../reports/financebench/FinanceBench_results.md) and the [450 scored responses](../reports/financebench/FinanceBench_scored.csv).
 
 ## Local demo
 
@@ -14,7 +14,7 @@ Open http://localhost:8000 for the demo, or /docs for the API explorer. Try GET 
 
 Use GET /retrieve to show the page evidence without generating an answer. POST /ask returns the existing QA module’s checks, calculations, citations, refusal reason and timings. The home page shows the answer status and expandable passages with source links. Without an LLM key the QA module provides retrieval-only results when it finds evidence. Set GEMINI_API_KEY in the local environment before starting Compose to enable the Gemini adapter. Never put secrets into the archive or Git.
 
-The first launch installs the versioned index into a persistent volume and the first relevant query downloads model weights. Keep both volumes across restarts. Allow several GB of memory for reranking. To run outside Docker in the team’s working Python 3.11+ environment:
+The image build downloads the versioned index and the model weights once and bakes them into the image, so the container starts quickly and needs no further downloads. Allow at least 4 GB of memory for reranking. To run outside Docker in the team’s working Python 3.11+ environment:
 
     python -m pip install -r requirements-api.txt
     python scripts/setup_data.py --smoke-test

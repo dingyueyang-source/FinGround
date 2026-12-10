@@ -1,4 +1,4 @@
-financebench_id,company,provisional_grade,cited_chunks,reference_page_hit,all_numeric_quotes_verbatim,arithmetic_check,review_flag
+financebench_id,company,first_pass_grade,cited_chunks,reference_page_hit,all_numeric_quotes_verbatim,arithmetic_check,review_flag
 financebench_id_01226,3M,correct,6,0,,,flagged
 financebench_id_01865,3M,incorrect,6,0,,,flagged
 financebench_id_00807,3M,incorrect,6,0,,,flagged

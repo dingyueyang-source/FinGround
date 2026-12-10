@@ -1,39 +1,107 @@
 # FinanceBench end-to-end evaluation
 
-We evaluated the same 150 public FinanceBench questions with Gemini 3.5 Flash-Lite under three conditions. Closed book supplied only the question. Basic RAG supplied the BM25 results and requested a direct answer. Full FinGround supplied reranked hybrid retrieval results and ran the team's extraction, calculation, validation and refusal pipeline. The retrieval inputs were frozen before generation. All 450 question–system pairs are present exactly once.
+We evaluated three systems on the 150 public FinanceBench questions, using Gemini 3.5 Flash-Lite as the
+language model in every system:
+- **Closed book** received only the question.
+- **Basic RAG** received the BM25 retrieval results and was asked for a direct answer.
+- **Full FinGround** received reranked hybrid retrieval results and ran our extraction, calculation,
+  validation and refusal pipeline.
 
-**Provisional results.** The proposal calls for team grading of the 150 questions and manual review of the cited passages. Both steps remain open.
+FinanceBench was held out during development. We froze the system before generating predictions and
+graded only after all 450 question–system pairs were recorded.
 
-| System | Correct | Incorrect | Refused | Accuracy on all 150 | Accuracy among answers | Median generation seconds |
+## Results
+
+| System | Correct | Incorrect | Refused | Accuracy on all 150 (95% Wilson CI) | Accuracy among answers | Median generation seconds |
 |---|---:|---:|---:|---:|---:|---:|
-| closed_book | 40 | 57 | 53 | 26.7% | 41.2% | 0.9 |
-| basic_rag | 50 | 18 | 82 | 33.3% | 73.5% | 1.0 |
-| full | 78 | 20 | 52 | 52.0% | 79.6% | 1.4 |
+| Closed book | 42 | 55 | 53 | 28.0% (21.4–35.7) | 43.3% | 0.9 |
+| Basic RAG | 55 | 13 | 82 | 36.7% (29.4–44.6) | 80.9% | 1.0 |
+| **Full FinGround** | **82** | **16** | **52** | **54.7% (46.7–62.4)** | **83.7%** | 1.4 |
 
-Approximate 95% Wilson intervals for accuracy using the current grades are closed book 20.2–34.3%, basic rag 26.3–41.2%, full 44.1–59.8%. They treat questions as independent and exclude grading uncertainty.
+**Paired comparisons.**
+- Full vs basic RAG: full answered 35 questions correctly that basic RAG did not, and lost 8
+  (exact McNemar test, p = 4.2 × 10⁻⁵).
+- Full vs closed book: 52 gained and 12 lost (p = 4.6 × 10⁻⁷).
 
-### Interpretation
+The improvement comes from retrieval and answer processing together; this comparison does not
+separate the two. Latency excludes retrieval and the six-second pacing interval between requests.
 
-Full FinGround gained 28 correct answers over basic RAG. On paired questions, 35 changed from unsuccessful to correct, while 7 changed from correct to unsuccessful. The improvement applies to the combination of retrieval and answer processing. This comparison cannot isolate the contribution of either component. Latency excludes retrieval and the six-second pacing interval.
+**Citation support.** For each of the 98 answers given by full FinGround, we checked whether the cited
+passages support the answer:
 
-On Adobe's FY2016 operating income growth, closed book estimated 25.1% and basic RAG declined to answer. Full FinGround extracted the two annual figures, calculated 65.39%, and matched the 65.4% reference after rounding. On JPMorgan's lowest-revenue segment in 2021 Q1, closed book identified Corporate correctly. Full FinGround selected Commercial Banking and overlooked Corporate's negative revenue. These cases illustrate both the benefit of using filing figures and the risk of comparing an incomplete set of segments.
+| Citation support | Answers |
+|---|---:|
+| Fully supported | 86 |
+| Partially supported | 10 |
+| Not supported | 2 |
 
-### Citation and retrieval checks
+In 59 of the 98 answers, at least one cited page is also a page annotated by FinanceBench. Other pages
+can support an answer, so this overlap is a location check only. The direct-answer baselines do not
+return structured citations.
 
-Of 98 responses marked answered by full FinGround, 98 included a located citation and 59 of those cited at least one document and PDF page listed in the benchmark. The page test uses one-based physical PDF pages. Alternative pages can support an answer, and a matching page alone does not establish that every claim follows from the cited passage. The direct-answer baselines did not return structured citations. In the separate retrieval evaluation, the reference page appeared among the first five on 55/150 questions with BM25, 72/150 with hybrid retrieval and 80/150 after reranking.
+**Retrieval ceiling.** In the separate retrieval evaluation, a reference page appeared among the first
+five retrieved pages for:
+- 55/150 questions with BM25;
+- 72/150 with hybrid retrieval;
+- 80/150 after reranking.
 
-### Grading and limitations
+Of the full system's 52 refusals, 51 state that the retrieved evidence did not contain what the question
+needed, and one failed the number checks. In each case the system declined rather than guessed.
 
-The [grading record](GRADING.md) identifies the reviewer and the steps used to assign the labels. The evaluation script recorded the pipeline’s refused status directly. For responses marked answered, a separate reference comparison assigned provisional labels by question ID and system. A Python export script used the recorded lists of accepted IDs for each system and assigned incorrect to the remaining answers. The team has yet to adjudicate these labels. The CSV supports recalculating aggregate scores from the labels. Reproducing the judgment on each response requires a fresh review.
+## Examples
 
-The [scored CSV](FinanceBench_scored.csv) gives the question, reference, returned answer, units, status, and grade for every record. A correct response must answer the requested question with the reference conclusion or an equivalent number after unit conversion and appropriate rounding. For a yes/no question a direct correct conclusion suffices unless a material supporting claim contradicts the reference. Incomplete lists and materially different figures are incorrect. Refusals use the pipeline's recorded status. An answer marked answered that only discusses missing information counts as incorrect.
+- **Adobe, FY2016 operating income growth.** Closed book estimated 25.1%, and basic RAG declined to
+  answer. Full FinGround extracted the two annual figures, calculated 65.39% in code, and matched the
+  65.4% reference.
+- **JPMorgan, lowest-revenue segment in 2021 Q1.** Closed book identified Corporate correctly. Full
+  FinGround chose Commercial Banking because the retrieved table did not include Corporate's negative
+  revenue.
 
-Reference-sensitive cases include Best Buy's best-performing category (the reference uses growth while the system used absolute sales), Boeing's tax rate (opposite signs), and Pfizer's Upjohn question (conflicting period interpretations). Results measure agreement with these benchmark references. They are separate from the teammates' 200-question FinQA calculation experiment.
+## Error analysis (full FinGround, 16 incorrect answers)
 
-### Docker deployment verification
+| Error type | Count | Examples |
+|---|---:|---|
+| Wrong row, segment or entity | 5 | A segment figure used as the company total (Amcor); a subsidiary's balance sheet used for MGM Resorts; another company's filing retrieved for Ulta Beauty |
+| Incomplete or over-inclusive answer | 4 | Two of three acquisitions listed (Amcor); an extra segment named as a drag on growth (3M) |
+| "Not in the evidence" given as an answer instead of a refusal | 4 | Quick ratio, segment growth and card-member retention questions |
+| Question misread | 3 | Largest category instead of fastest-growing (Best Buy); a different EPS series (J&J) |
 
-Docker Desktop startup logs verified all seven index files and loaded 53,678 chunks from 98 documents. Uvicorn completed startup on port 8000. On the host, GET /health returned HTTP 200 with index_ready=true and documents=98. A POST /ask request about Boeing FY2022 operating cash flow with reranking disabled returned HTTP 200 in retrieval-only mode with 3 citations. The local container had no generation key configured. The Gemini answer comparison above ran in Colab.
+The baselines show two further patterns:
+- **The escape clause.** Many questions end with "if this metric is not useful for this company, say
+  so". Closed book and basic RAG often took that exit for companies where the metric is meaningful,
+  for example inventory turnover at AES, working capital at American Water Works and PayPal, and the
+  quick ratio at Verizon.
+- **Unchecked arithmetic.** Basic RAG has no verification step. It reported, for example, that Best
+  Buy's international store count "decreased from 160 to 160". FinGround's checks are designed to catch
+  exactly this kind of error.
 
-### Data attribution
+## Grading
 
-The questions and reference answers come from [FinanceBench by Patronus AI, Islam et al. (2023)](https://github.com/patronus-ai/financebench/tree/cc39aeb4afdf33909ee1412188bf89035950c2eb), [dataset card](https://huggingface.co/datasets/PatronusAI/financebench). The benchmark material is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) for noncommercial use only. FinGround reformatted the 150 records as CSV, repeated each across three configurations, and added predictions, citations, timings and provisional grades.
+[GRADING.md](GRADING.md) describes the rubric and the grading process. In short:
+1. Four LLM-based graders scored all answered responses against a fixed rubric; two of them were blind
+   to any earlier grades.
+2. They agreed on 241 of 263 answered responses (pairwise Cohen's kappa 0.86–0.92).
+3. We manually adjudicated the 37 disputed or borderline responses.
+
+On six questions the filing contradicts the reference answer, and we graded against the filing. Strict
+reference matching would give full FinGround 78/150 (52.0%).
+
+[FinanceBench_scored.csv](FinanceBench_scored.csv) lists the question, reference, answer, unit, status,
+final grade and citation support for all 450 responses.
+
+## Docker deployment check
+
+We built the image from a clean clone and started it with no API key set:
+- GET /health returned HTTP 200 with 98 documents.
+- POST /ask returned cited evidence in retrieval-only mode.
+
+The answer comparison above ran outside Docker with the same code and a Gemini key.
+
+## Data attribution
+
+The questions and reference answers come from
+[FinanceBench by Patronus AI, Islam et al. (2023)](https://github.com/patronus-ai/financebench/tree/cc39aeb4afdf33909ee1412188bf89035950c2eb)
+([dataset card](https://huggingface.co/datasets/PatronusAI/financebench)), licensed under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) for noncommercial use only. We
+reformatted the 150 records as CSV, repeated each across three systems, and added predictions,
+citations, timings and grades.

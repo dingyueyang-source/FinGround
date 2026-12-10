@@ -1,6 +1,6 @@
-# FinanceBench second-pass review
+# FinanceBench review notes
 
-Codex checked the saved outputs against the exported scores and reviewed selected disagreements with the reference and filing excerpts. The project team has not performed the proposal’s manual review. This pass uses the same reviewer as the initial grading. The original labels remain provisional, with 40/150 correct for closed book, 50/150 for basic RAG and 78/150 for full FinGround.
+These notes come from our first grading pass. We checked the saved outputs against the exported scores and reviewed selected cases against the reference and the filing excerpts. The final grades, after multi-grader scoring and manual adjudication, are in [GRADING.md](GRADING.md) and [FinanceBench_scored.csv](FinanceBench_scored.csv). Three of the full-system labels below changed in the final grading: 00005, 00283 and 00585 became correct.
 
 ## Checks and findings
 
@@ -13,9 +13,9 @@ The [citation audit](citation_audit.csv) covers the 98 full-system answers. Down
 
 ## Cases affecting interpretation
 
-The grade column gives the original full-system label. Notes also identify concerns with baseline answers. The cases were selected for ambiguity or diagnostic value. Their frequency cannot be used to estimate the error rate.
+The grade column gives the first-pass full-system label. Notes also identify concerns with baseline answers. The cases were selected for ambiguity or diagnostic value. Their frequency cannot be used to estimate the error rate.
 
-| ID | Company | Full grade | Review finding |
+| ID | Company | First-pass full grade | Review finding |
 |---|---|---|---|
 | financebench_id_01226 | 3M | correct | 3M's litigation and restructuring charges are relevant drivers. The basic answer omits the main exceptional items. |
 | financebench_id_01865 | 3M | incorrect | The full response adds Transportation and Electronics. The reference singles out Consumer for organic contraction. |

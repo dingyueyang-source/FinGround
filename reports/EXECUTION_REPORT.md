@@ -132,7 +132,7 @@ FinanceBench 语料上的两个例子用的是本阶段自写的查询，**不�
 6. FinanceBench 文档在 manifest 中没有 ticker，公司过滤只能用名称（如 `"Walmart"`，不能用 `"WMT"`）。
 7. 索引只包含 150 道题引用的 84 份 FinanceBench PDF，不是仓库中全部 368 份。
 8. 检索质量尚未在 FinanceBench 上测量（按规定只能在最终锁定后测一次）。
-9. 首次运行需要从 Hugging Face 下载模型（约 1.3 GB）。项目目录不是 Git 仓库，本阶段没有提交；已提供 `.gitignore`，排除数据、索引、缓存、虚拟环境和 `.env`。
+9. 首次运行需要从 Hugging Face 下载模型（约 1.3 GB）；Docker 镜像在构建时已预先下载。`.gitignore` 排除了数据、索引、缓存、虚拟环境和 `.env`。
 
 ## 5. 下一阶段接入
 

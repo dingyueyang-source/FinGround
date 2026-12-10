@@ -1,4 +1,4 @@
-"""Compatibility entry point for the command documented in QA_HANDOFF.md."""
+"""Compatibility entry point for the command documented in docs/qa_module.zh.md."""
 import sys
 from pathlib import Path
 
