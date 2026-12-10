@@ -1,18 +1,15 @@
-services:
+﻿services:
   api:
     build: .
+    image: finground-api:1.0
     ports:
       - "127.0.0.1:8000:8000"
     environment:
+      # Optional: set ONE key in your shell (never in this file) to enable answer generation.
+      # Without a key the API runs in retrieval-only mode and still returns cited evidence.
       - GEMINI_API_KEY
       - GOOGLE_API_KEY
-      - ANTHROPIC_API_KEY
       - OPENAI_API_KEY
+      - ANTHROPIC_API_KEY
       - FINGROUND_LLM_PROVIDER
       - FINGROUND_LLM_MODEL
-    volumes:
-      - index:/data
-      - models:/models
-volumes:
-  index:
-  models:

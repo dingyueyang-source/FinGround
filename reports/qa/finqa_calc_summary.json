@@ -1,6 +1,6 @@
 {
   "dataset": "FinQA test (supplied evidence)",
-  "file": "/Users/evelyn/FinGround/data/source_data/splits/test_calc/finqa/test.json",
+  "file": "data/source_data/splits/test_calc/finqa/test.json",
   "n": 200,
   "seed": 42,
   "llm": "anthropic/claude-haiku-5-5",

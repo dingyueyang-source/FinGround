@@ -43,6 +43,6 @@ The team’s automated grader accepted 19/20 answerable questions. FinGround ref
 
 ## FinanceBench
 
-The three systems generated 450 responses across 150 shared questions. Provisional reference grades give 40 correct for closed book, 50 for basic RAG and 78 for full FinGround. See [page retrieval](heldout_retrieval/FINANCEBENCH_RETRIEVAL.md) for Recall@5 and MRR. Team grading and manual citation checks remain outstanding. The run did not establish billed cost or the effect of embedding fine-tuning.
+The three systems generated 450 responses across 150 shared questions. After multi-grader scoring and manual adjudication, closed book answered 42 correctly, basic RAG 55 and full FinGround 82 (54.7%); see the [FinanceBench report](financebench/FinanceBench_results.md). See [page retrieval](heldout_retrieval/FINANCEBENCH_RETRIEVAL.md) for Recall@5 and MRR. The run did not measure billed cost or the effect of embedding fine-tuning.
 
 Sources at the reviewed revision: reports/qa/finqa_calc_predictions.jsonl, reports/qa/finqa_calc_summary.json, reports/qa/qa_dev_summary.json, reports/qa/RESULTS.md and reports/dev_retrieval_eval.json.
