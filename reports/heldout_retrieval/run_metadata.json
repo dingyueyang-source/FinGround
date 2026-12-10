@@ -1,0 +1,16 @@
+{
+  "source_repository": "https://github.com/dingyueyang-source/FinGround",
+  "git_commit": "11d5d3690df8006308991b45e6797c4ae020dcd9",
+  "index_version": "1.0.0",
+  "index_archive_sha256": "de5417c1f60445dd5cfdbf4dbbe0d851384921a5b02bad1e5409b674e5fb8602",
+  "questions_url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/data/financebench_open_source.jsonl",
+  "questions_sha256": "a5a2aa673e573e55675fc3c0f9aa38c1cf59d2abc91edb077534f71f10a71877",
+  "questions": 150,
+  "dataset_filter": "financebench",
+  "auto_filters": true,
+  "top_k_chunks": 6,
+  "embedding": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "reranker": "BAAI/bge-reranker-base@2cfc18c9415c912f9d8155881c133215df768a70",
+  "generation_calls": 0,
+  "execution": "macOS arm64 CPU, prebuilt release index; BM25 completed in the first process and the dense retrieval arms in a single-thread process after restart"
+}

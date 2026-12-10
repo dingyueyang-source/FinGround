@@ -1,0 +1,99 @@
+financebench_id,company,provisional_grade,cited_chunks,reference_page_hit,all_numeric_quotes_verbatim,arithmetic_check,review_flag
+financebench_id_01226,3M,correct,6,0,,,flagged
+financebench_id_01865,3M,incorrect,6,0,,,flagged
+financebench_id_00807,3M,incorrect,6,0,,,flagged
+financebench_id_00941,3M,correct,1,1,,,
+financebench_id_01858,3M,correct,3,0,,,flagged
+financebench_id_02987,Activision Blizzard,correct,2,1,True,recalculated,
+financebench_id_04735,Adobe,correct,2,1,True,recalculated,
+financebench_id_07507,Adobe,correct,1,1,True,recalculated,
+financebench_id_01319,AES Corporation,correct,1,0,True,,flagged
+financebench_id_08135,Amazon,correct,1,0,True,recalculated,
+financebench_id_08286,Amazon,correct,1,1,True,,
+financebench_id_03882,Amcor,correct,1,1,True,,
+financebench_id_01935,Amcor,incorrect,2,1,,,flagged
+financebench_id_01079,Amcor,incorrect,1,1,,,flagged
+financebench_id_01148,Amcor,correct,1,0,,,
+financebench_id_00684,Amcor,correct,1,0,,,
+financebench_id_01936,Amcor,incorrect,3,1,,,flagged
+financebench_id_01930,Amcor,incorrect,1,0,False,,
+financebench_id_03069,AMD,correct,2,1,True,recalculated,
+financebench_id_00995,AMD,correct,1,0,,,
+financebench_id_01198,AMD,incorrect,1,0,,,
+financebench_id_00917,AMD,correct,1,1,,,
+financebench_id_01279,AMD,correct,1,0,,,
+financebench_id_00563,AMD,incorrect,3,1,,,flagged
+financebench_id_00757,AMD,correct,1,0,,,flagged
+financebench_id_01028,American Express,correct,1,1,,,
+financebench_id_01351,American Express,correct,1,0,True,recalculated,
+financebench_id_01964,American Express,correct,1,1,,,
+financebench_id_01981,American Express,incorrect,6,0,,,flagged
+financebench_id_04254,American Water Works,correct,2,1,True,recalculated,
+financebench_id_00070,American Water Works,correct,1,0,,,
+financebench_id_02608,Best Buy,correct,1,0,True,recalculated,
+financebench_id_04417,Best Buy,correct,1,1,True,,
+financebench_id_01077,Best Buy,correct,6,1,,,
+financebench_id_01275,Best Buy,correct,1,0,,,
+financebench_id_00288,Best Buy,correct,1,0,True,recalculated,
+financebench_id_00460,Best Buy,incorrect,2,1,False,recalculated,flagged
+financebench_id_01902,Best Buy,incorrect,1,0,,,flagged
+financebench_id_04660,Block,correct,1,1,True,recalculated,
+financebench_id_03838,Block,correct,1,0,True,recalculated,
+financebench_id_07661,Block,correct,1,1,True,recalculated,
+financebench_id_10285,Boeing,correct,1,1,True,,
+financebench_id_00517,Boeing,correct,1,1,,,
+financebench_id_01091,Boeing,correct,2,1,,,
+financebench_id_00678,Boeing,incorrect,6,0,,,
+financebench_id_01290,Boeing,correct,2,0,,,
+financebench_id_00464,Boeing,correct,2,1,,,
+financebench_id_00494,Boeing,correct,2,1,,,
+financebench_id_00585,Boeing,incorrect,1,0,,,flagged
+financebench_id_06272,Coca-Cola,correct,2,1,True,recalculated,
+financebench_id_02981,Corning,correct,1,1,True,recalculated,
+financebench_id_01346,Corning,correct,1,0,True,recalculated,
+financebench_id_00005,Corning,incorrect,1,0,True,,flagged
+financebench_id_04209,Costco,correct,1,1,True,,
+financebench_id_01107,CVS Health,correct,2,1,,,
+financebench_id_01244,CVS Health,correct,3,1,,,
+financebench_id_00839,Foot Locker,correct,2,0,,,
+financebench_id_03471,General Mills,correct,1,1,False,recalculated,
+financebench_id_04854,General Mills,correct,1,0,True,recalculated,
+financebench_id_10136,General Mills,correct,2,1,True,recalculated,
+financebench_id_00956,Johnson & Johnson,correct,1,0,,,
+financebench_id_00651,Johnson & Johnson,incorrect,2,1,,,flagged
+financebench_id_01484,Johnson & Johnson,correct,1,0,,,
+financebench_id_01488,Johnson & Johnson,correct,1,1,,,
+financebench_id_01490,Johnson & Johnson,correct,1,1,False,,
+financebench_id_01491,Johnson & Johnson,correct,1,1,False,,
+financebench_id_01487,Johnson & Johnson,correct,1,1,,,
+financebench_id_00299,JPMorgan,incorrect,2,1,,,flagged
+financebench_id_00394,JPMorgan,correct,2,1,,,
+financebench_id_02049,JPMorgan,correct,1,1,,,
+financebench_id_03031,Lockheed Martin,correct,1,1,True,recalculated,
+financebench_id_03718,Lockheed Martin,correct,1,1,True,recalculated,
+financebench_id_04171,MGM Resorts,incorrect,1,0,True,recalculated,flagged
+financebench_id_01254,MGM Resorts,correct,2,0,,,
+financebench_id_00382,MGM Resorts,correct,1,0,,,
+financebench_id_00407,MGM Resorts,correct,1,1,,,
+financebench_id_04700,Microsoft,correct,1,1,True,,
+financebench_id_00552,Microsoft,correct,1,0,,,
+financebench_id_03282,Netflix,correct,1,1,False,recalculated,
+financebench_id_04302,Nike,correct,1,1,True,recalculated,
+financebench_id_03531,Nike,correct,1,1,True,,
+financebench_id_01163,Nike,correct,4,1,,,
+financebench_id_01009,PepsiCo,correct,1,0,,,
+financebench_id_01482,PepsiCo,correct,1,1,,,
+financebench_id_00705,PepsiCo,correct,2,1,True,recalculated,
+financebench_id_00882,PepsiCo,correct,2,1,True,recalculated,
+financebench_id_01474,PepsiCo,correct,1,1,,,
+financebench_id_01476,PepsiCo,correct,1,1,True,recalculated,
+financebench_id_00702,Pfizer,correct,1,1,,,flagged
+financebench_id_00283,Pfizer,incorrect,1,1,True,recalculated,flagged
+financebench_id_02419,Pfizer,incorrect,6,1,,,flagged
+financebench_id_00746,Ulta Beauty,correct,1,1,,,
+financebench_id_00601,Ulta Beauty,incorrect,1,0,,,flagged
+financebench_id_00603,Ulta Beauty,correct,1,0,,,
+financebench_id_00859,Verizon,correct,1,1,,,
+financebench_id_02024,Verizon,correct,1,1,True,recalculated,flagged
+financebench_id_00566,Verizon,correct,1,0,,,
+financebench_id_04784,Walmart,correct,1,0,False,recalculated,

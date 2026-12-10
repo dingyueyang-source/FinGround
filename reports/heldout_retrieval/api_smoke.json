@@ -1,0 +1,21 @@
+{
+  "health": {
+    "index_ready": true,
+    "documents": 98,
+    "llm_configured": false
+  },
+  "query": "What was Boeing's net cash provided by operating activities in 2022?",
+  "status": "retrieval_only",
+  "first_citation": {
+    "evidence_id": "E1",
+    "chunk_id": "fb_BOEING_2022_10K::00171",
+    "document_id": "fb_BOEING_2022_10K",
+    "company": "Boeing",
+    "filing_type": "10-K",
+    "fiscal_year": 2022,
+    "locator": "PDF page 42 (printed page 40); Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+    "page_start": 42,
+    "page_end": 42,
+    "source_url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/BOEING_2022_10K.pdf"
+  }
+}

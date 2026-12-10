@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - GEMINI_API_KEY
+      - GOOGLE_API_KEY
+      - ANTHROPIC_API_KEY
+      - OPENAI_API_KEY
+      - FINGROUND_LLM_PROVIDER
+      - FINGROUND_LLM_MODEL
+    volumes:
+      - index:/data
+      - models:/models
+volumes:
+  index:
+  models:
