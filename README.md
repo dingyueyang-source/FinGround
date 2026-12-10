@@ -5,7 +5,23 @@ where every answer comes from. It retrieves the relevant pages, extracts the fig
 does the arithmetic in code, checks the result against the evidence, and refuses when the evidence
 is insufficient. Each answer cites the filing, the PDF page and the printed page.
 
-APANPS5560 Generative AI, Fall 2026, Group 14.
+APANPS5560 Generative AI, Fall 2026, Group 14: Yueyang Ding, Linyi Tian, Haozhe Zhang.
+
+> **An LLM API key is needed for generated answers.** FinGround uses a language model to read the
+> retrieved pages and extract figures. Without a key, every endpoint still works, but `/ask` runs in
+> **retrieval-only mode**: it returns the most relevant filing pages with citations and no written
+> answer or calculation. To see full answers, set **one** of these in your shell before
+> `docker compose up` (or put the line in a `.env` file next to `compose.yaml`; it is git-ignored and
+> never copied into the image):
+>
+> | Variable | Model used | Get a key |
+> |---|---|---|
+> | `GEMINI_API_KEY` | Gemini 3.5 Flash-Lite (used in our evaluation) | [Google AI Studio](https://aistudio.google.com/apikey) |
+> | `OPENAI_API_KEY` | `gpt-4o-mini` by default; set `FINGROUND_LLM_MODEL` to choose another | [OpenAI Platform](https://platform.openai.com/api-keys) |
+> | `ANTHROPIC_API_KEY` | `claude-haiku-5-5` by default; set `FINGROUND_LLM_MODEL` to choose another | [Anthropic Console](https://console.anthropic.com/) |
+>
+> `GET /health` reports `"llm_configured": true` once a key is picked up. A chat subscription
+> (ChatGPT Plus, Claude Pro/Max) does not include an API key.
 
 ## Contents
 - [Quick start (Docker)](#quick-start-docker)
