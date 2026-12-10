@@ -180,8 +180,8 @@ class FinGroundQA:
         if not use_llm or self.llm is None:
             return self._done(QAResult(status="retrieval_only",
                                        answer="No LLM is configured, so only the most relevant pages are "
-                                              "returned (set GEMINI_API_KEY, OPENAI_API_KEY or "
-                                              "ANTHROPIC_API_KEY for full answers).",
+                                              "returned (set an LLM API key for full answers; see the "
+                                              "README).",
                                        citations=[e.citation() for e in evidence], **base), t0, timings)
 
         result = answer_from_evidence(self.llm, question, evidence, self.max_retries, base, run_checks)
@@ -249,7 +249,9 @@ def answer_from_evidence(llm: LLMClient, question: str, evidence: list[Evidence]
                 llm_info[k] += int((r.usage or {}).get(k, 0))
             extraction = Extraction.from_json(data)
         except (LLMError, ValueError) as e:
-            if isinstance(e, LLMError) and "request failed" in str(e):
+            # An invalid reply (bad JSON or schema) gets the retry; any other LLMError is a provider
+            # failure and is reported as such rather than as failed checks.
+            if isinstance(e, LLMError) and "not valid JSON" not in str(e):
                 timings["llm"] = (time.perf_counter() - t) * 1000
                 return done(QAResult(status="refused", answer=f"I don't know: the LLM call failed ({e}).",
                                      refusal_reason="llm error",
