@@ -1,4 +1,4 @@
-# FinGround retrieval module: developer guide
+# FinGround retrieval module: developer guide (handoff to Linyi and Yueyang)
 
 The retrieval module handles **parsing → chunking → hybrid retrieval → reranking** and returns evidence
 chunks with their sources. The answer module, the API and the evaluation call `retrieve()`; they do not
@@ -89,13 +89,13 @@ its metadata, for drop-downs or checking company names).
 
 ## 4. Integration notes
 
-- **Answer generation:** put `text`, `locator` and `table_units` into the prompt and cite by `chunk_id`
+- **Answer generation (Linyi):** put `text`, `locator` and `table_units` into the prompt and cite by `chunk_id`
   or `document_id` + `locator`. An empty `retrieve()` result, `resp.warnings`, or uniformly low rerank
   scores can signal insufficient evidence (set any threshold on the development set, never on
   FinanceBench).
 - **Calculator:** a table row is `label | value 1 | value 2 ...`, in the column order of the header row;
   negative numbers may be written `(1,234)`; read `table_units` first.
-- **Evaluation:**
+- **Evaluation (Yueyang):**
   - Page-level Recall@5 / MRR on FinanceBench: `document_id == "fb_" + doc_name` and
     `page_start - 1 <= evidence_page_num <= page_end - 1`.
   - Ablations: `mode="bm25"`, `mode="vector"`, `mode="hybrid", rerank=False` and

@@ -1,4 +1,4 @@
-# FinGround answer module: developer guide
+# FinGround answer module: developer guide (handoff from Linyi to Yueyang and Haozhe)
 
 The answer module (`finground_qa/`) sits after retrieval: **retrieve → the LLM extracts figures and a
 formula → a Python calculator computes → checks → answer or refuse**. The LLM only reads the evidence,
