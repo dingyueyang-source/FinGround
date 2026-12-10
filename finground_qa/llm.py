@@ -141,7 +141,8 @@ class LLMClient:
                 last = f"HTTP {r.status_code}: {r.text[:300]}"
                 if r.status_code not in (408, 409, 429, 500, 502, 503, 504, 529):
                     break
-            time.sleep(2 ** attempt)
+            if attempt < 3:
+                time.sleep(2 ** attempt)
         raise LLMError(f"{self.provider} request failed ({last})")
 
     def _openai(self, system: str, user: str) -> tuple[str, dict]:

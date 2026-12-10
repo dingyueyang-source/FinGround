@@ -7,21 +7,8 @@ is insufficient. Each answer cites the filing, the PDF page and the printed page
 
 APANPS5560 Generative AI, Fall 2026, Group 14: Yueyang Ding, Linyi Tian, Haozhe Zhang.
 
-> **An LLM API key is needed for generated answers.** FinGround uses a language model to read the
-> retrieved pages and extract figures. Without a key, every endpoint still works, but `/ask` runs in
-> **retrieval-only mode**: it returns the most relevant filing pages with citations and no written
-> answer or calculation. To see full answers, set **one** of these in your shell before
-> `docker compose up` (or put the line in a `.env` file next to `compose.yaml`; it is git-ignored and
-> never copied into the image):
->
-> | Variable | Model used | Get a key |
-> |---|---|---|
-> | `GEMINI_API_KEY` | Gemini 3.5 Flash-Lite (used in our evaluation) | [Google AI Studio](https://aistudio.google.com/apikey) |
-> | `OPENAI_API_KEY` | `gpt-4o-mini` by default; set `FINGROUND_LLM_MODEL` to choose another | [OpenAI Platform](https://platform.openai.com/api-keys) |
-> | `ANTHROPIC_API_KEY` | `claude-haiku-5-5` by default; set `FINGROUND_LLM_MODEL` to choose another | [Anthropic Console](https://console.anthropic.com/) |
->
-> `GET /health` reports `"llm_configured": true` once a key is picked up. A chat subscription
-> (ChatGPT Plus, Claude Pro/Max) does not include an API key.
+> **AI-generated answers need an LLM API key.** Without one, every endpoint still works, but `/ask`
+> returns only the relevant filing pages with citations. See [Adding an API key](#adding-an-api-key).
 
 ## Contents
 - [Quick start (Docker)](#quick-start-docker)
@@ -54,20 +41,18 @@ When the log shows `Uvicorn running on http://0.0.0.0:8000`, open:
 - <http://localhost:8000>: web demo
 - <http://localhost:8000/docs>: interactive API documentation (Swagger UI)
 
-### Enabling answer generation (optional)
+### Adding an API key
 
-Without an API key, FinGround runs in **retrieval-only mode**: `/ask` returns the most relevant
-filing pages with citations, but no generated answer. To get full answers, set one key in your
-shell before starting Compose (keys are read from the environment and never stored in the image):
+Set the key in your shell before starting Compose:
 
 ```bash
-export GEMINI_API_KEY=...        # Gemini 3.5 Flash-Lite, used in our evaluation
-# or: export OPENAI_API_KEY=...  # gpt-4o-mini by default
-# or: export ANTHROPIC_API_KEY=...
+export GEMINI_API_KEY=your-key     # or OPENAI_API_KEY / ANTHROPIC_API_KEY
 docker compose up
 ```
 
-On Windows PowerShell use `$env:GEMINI_API_KEY="..."` instead of `export`.
+On Windows PowerShell, use `$env:GEMINI_API_KEY="your-key"`. Alternatively, put the line
+`GEMINI_API_KEY=your-key` in a `.env` file next to `compose.yaml`. The key is read at start-up and is
+never stored in the image.
 
 ## Using the API
 
@@ -180,7 +165,7 @@ uvicorn app.main:app --port 8000
 python -m pytest -q                                      # tests
 ```
 
-Rebuilding the index from the raw filings is described in [docs/retrieval_module.zh.md](docs/retrieval_module.zh.md)
+Rebuilding the index from the raw filings is described in [docs/retrieval_module.md](docs/retrieval_module.md)
 and [data_pipeline/README.md](data_pipeline/README.md).
 
 ## Data and licenses

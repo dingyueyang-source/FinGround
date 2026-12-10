@@ -3,7 +3,7 @@
 ## RAG-Challenge-2 (via the course project `RAG-cy`)
 
 Copyright (c) 2025 IlyaRice — MIT License
-(https://github.com/IlyaRice/RAG-Challenge-2; local copy `..\RAG\11-项目实战：企业知识库\RAG-cy\LICENSE`).
+(https://github.com/IlyaRice/RAG-Challenge-2).
 
 > Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
 > associated documentation files (the "Software"), to deal in the Software without restriction,
